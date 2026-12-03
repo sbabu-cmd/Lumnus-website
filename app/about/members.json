@@ -103,16 +103,6 @@
       "linkedin": "https://linkedin.com/in/ishaangarg06"
     },
     {
-      "name": "Aashima Keswani",
-      "title": "Director of Alumni Relations",
-      "departments": [
-        "Executive Board",
-        "Sales"
-      ],
-      "photo": "/team/aashima-keswani.webp",
-      "linkedin": "https://linkedin.com/in/aashima-keswani"
-    },
-    {
       "name": "Maximilian Chao",
       "title": "Junior Enterprise Ambassador",
       "departments": [
@@ -123,24 +113,15 @@
       "linkedin": "https://linkedin.com/in/maximilian-chao-196a58246"
     },
     {
-      "name": "Vihan Shah",
+      "name": "Aarav Mittal",
       "title": "Director of Program Tracking",
-      "departments": [
-        "Executive Board",
-        "Marketing"
-      ],
-      "photo": "/team/vihan-shah.webp",
-      "linkedin": "https://linkedin.com/in/vihanshah"
-    },
-    {
-      "name": "Giulio Rambelli",
-      "title": "Director of Internal Operations",
       "departments": [
         "Executive Board",
         "Finance"
       ],
-      "photo": "/team/giulio-rambelli.webp",
-      "linkedin": "https://linkedin.com/in/giuliorambelli"
+      "photo": "/team/aarav-mittal.webp",
+      "linkedin": "",
+      "headshotSource": "raw/headshots/65B8F8F4-0CD6-4591-A712-309653A45695.JPG"
     },
     {
       "name": "Treesha Chhabria",
@@ -197,18 +178,7 @@
         "Sales"
       ],
       "photo": "/team/veda-thota.webp",
-      "linkedin": "https://linkedin.com/in/veda-thota",
-      "headshotSource": "raw/headshots/6FE22A9C-CC10-477B-ACC0-B9633F922867.JPG"
-    },
-    {
-      "name": "Aarav Mittal",
-      "title": "",
-      "departments": [
-        "Finance"
-      ],
-      "photo": "/team/aarav-mittal.webp",
-      "linkedin": "",
-      "headshotSource": "raw/headshots/65B8F8F4-0CD6-4591-A712-309653A45695.JPG"
+      "linkedin": "https://linkedin.com/in/veda-thota"
     },
     {
       "name": "Abigail Losi",
@@ -221,33 +191,6 @@
       "headshotSource": "raw/headshots/F2D0B687-61A7-4403-87B0-774867AB952A.JPG"
     },
     {
-      "name": "Abigail Shlimenzon",
-      "title": "",
-      "departments": [
-        "External"
-      ],
-      "photo": "/team/abigail-shlimenzon.webp",
-      "linkedin": "https://linkedin.com/in/abigail-shlimenzon-a9ab762b5"
-    },
-    {
-      "name": "Mina Garcia",
-      "title": "",
-      "departments": [
-        "External"
-      ],
-      "photo": "/team/mina-garcia.webp",
-      "linkedin": "https://linkedin.com/in/mina-garcia-07a762242"
-    },
-    {
-      "name": "Mirabelle Trunk",
-      "title": "",
-      "departments": [
-        "External"
-      ],
-      "photo": "/team/mirabelle-trunk.webp",
-      "linkedin": "https://linkedin.com/in/mirabelle-trunk"
-    },
-    {
       "name": "Neakail David",
       "title": "",
       "departments": [
@@ -256,15 +199,6 @@
       "photo": "/team/neakail-david.webp",
       "linkedin": "https://www.linkedin.com/in/neakail-david-a09930288/",
       "headshotSource": "raw/headshots/F3D10691-8DB3-4F2E-96E8-5A6124465F3E.JPG"
-    },
-    {
-      "name": "Rahul Raman",
-      "title": "",
-      "departments": [
-        "External"
-      ],
-      "photo": "/team/rahul-raman.webp",
-      "linkedin": "https://linkedin.com/in/rahulraman23"
     },
     {
       "name": "Akash Gupta-Verma",
@@ -293,15 +227,6 @@
       ],
       "photo": "/team/esha-warrier.webp",
       "linkedin": "https://linkedin.com/in/eshawarrier"
-    },
-    {
-      "name": "Filicia Wu",
-      "title": "",
-      "departments": [
-        "Marketing"
-      ],
-      "photo": "/team/filicia-wu.webp",
-      "linkedin": "https://linkedin.com/in/filicia-wu"
     },
     {
       "name": "Jacob Kang",
@@ -333,15 +258,6 @@
       "headshotSource": "raw/headshots/18E192C1-6447-4952-9E09-ED2326A7080B.JPG"
     },
     {
-      "name": "Varnika Seth",
-      "title": "",
-      "departments": [
-        "Marketing"
-      ],
-      "photo": "/team/varnika-seth.webp",
-      "linkedin": "https://linkedin.com/in/varnikaseth"
-    },
-    {
       "name": "Dari Gansukh",
       "title": "",
       "departments": [
@@ -349,24 +265,6 @@
       ],
       "photo": "/team/dari-gansukh.webp",
       "linkedin": "https://linkedin.com/in/darigansukh"
-    },
-    {
-      "name": "Dylan Nelson",
-      "title": "",
-      "departments": [
-        "Finance"
-      ],
-      "photo": "/team/dylan-nelson.webp",
-      "linkedin": "https://www.linkedin.com/in/dylan-nelson-3501471b2/"
-    },
-    {
-      "name": "Humza Dalal",
-      "title": "",
-      "departments": [
-        "Finance"
-      ],
-      "photo": "/team/humza-dalal.webp",
-      "linkedin": "https://linkedin.com/in/humza-dalal-b439b5280"
     },
     {
       "name": "Jason Si",
@@ -377,15 +275,6 @@
       "photo": "/team/jason-si.webp",
       "linkedin": "https://www.linkedin.com/in/jason-si-6bb3123a1/",
       "headshotSource": "raw/headshots/B094A48C-2F94-42C9-B600-3F728F71682F.JPG"
-    },
-    {
-      "name": "Rishit Bhandari",
-      "title": "",
-      "departments": [
-        "Finance"
-      ],
-      "photo": "/team/rishit-bhandari.webp",
-      "linkedin": "https://linkedin.com/in/rishit-bhandari-41a83647"
     },
     {
       "name": "Solomon Whitlam Sandler",
@@ -406,15 +295,6 @@
       "photo": "/team/tanner-wan.webp",
       "linkedin": "https://linkedin.com/in/tannerwan",
       "headshotSource": "raw/headshots/EEFB09CA-8646-4948-A6E8-201A97D78C7A_4_5005_c.jpeg"
-    },
-    {
-      "name": "Anirudh Rajesh",
-      "title": "",
-      "departments": [
-        "Human Resources"
-      ],
-      "photo": "/team/anirudh-rajesh.webp",
-      "linkedin": "https://linkedin.com/in/anirudhrajesh23"
     },
     {
       "name": "Dayus Gohel",
@@ -446,15 +326,6 @@
       "headshotSource": "raw/headshots/54A184E5-E8A8-450D-9C6A-A3C8FAA2734F.JPG"
     },
     {
-      "name": "Molly Marchese",
-      "title": "",
-      "departments": [
-        "Human Resources"
-      ],
-      "photo": "/team/molly-marchese.webp",
-      "linkedin": "https://linkedin.com/in/mollymarchese"
-    },
-    {
       "name": "Sabrina Zanetto",
       "title": "",
       "departments": [
@@ -475,15 +346,6 @@
       "headshotSource": "raw/headshots/1238DDA5-F758-48E1-8C6A-8C4FE750967F.JPG"
     },
     {
-      "name": "Sumukhi Tunuguntla",
-      "title": "",
-      "departments": [
-        "Human Resources"
-      ],
-      "photo": "/team/sumukhi-tunuguntla.webp",
-      "linkedin": "https://www.linkedin.com/in/sumukhitunuguntla/"
-    },
-    {
       "name": "Tanner Bradley",
       "title": "",
       "departments": [
@@ -492,15 +354,6 @@
       "photo": "/team/tanner-bradley.webp",
       "linkedin": "https://linkedin.com/in/tannerwilsonbradley",
       "headshotSource": "raw/headshots/6CA29BEB-3B86-46A6-BBCA-D687921100D3.JPG"
-    },
-    {
-      "name": "Vivaan Laungani",
-      "title": "",
-      "departments": [
-        "Human Resources"
-      ],
-      "photo": "/team/vivaan-laungani.webp",
-      "linkedin": "https://linkedin.com/in/vivaanlaungani"
     },
     {
       "name": "Abhinav Chinnam",
@@ -623,15 +476,6 @@
       "photo": "/team/sharana-sabesan.webp",
       "linkedin": "https://linkedin.com/in/sharana-sabesan-4bb0211b3",
       "headshotSource": "raw/headshots/0BDCA1F5-EA15-4F2A-AC13-68C427361B58.JPG"
-    },
-    {
-      "name": "Sruti Mani",
-      "title": "",
-      "departments": [
-        "Technology"
-      ],
-      "photo": "/team/sruti-mani.webp",
-      "linkedin": "https://linkedin.com/in/srutimani"
     }
   ]
 }
