@@ -41,6 +41,7 @@ export default function Services() {
   const services = [
     {
       title: 'Industry Research',
+      image: '/services/industry-research.webp',
       summary: 'Market sizing, risk assessment, and consumer insights.',
       items: [
         'Risk Assessment',
@@ -52,6 +53,7 @@ export default function Services() {
     },
     {
       title: 'Business Development',
+      image: '/services/business-development.webp',
       summary: 'Pricing, revenue modeling, and go-to-market execution.',
       items: [
         'Pricing Strategy',
@@ -63,6 +65,7 @@ export default function Services() {
     },
     {
       title: 'Business Strategy',
+      image: '/services/business-strategy.webp',
       summary: 'Business models, competitive intelligence, and growth planning.',
       items: [
         'Business Model Development',
@@ -73,6 +76,7 @@ export default function Services() {
     },
     {
       title: 'Social Media & Marketing',
+      image: '/services/social-media-marketing.webp',
       summary: 'Brand development and marketing strategy.',
       items: [
         'Brand Development',
@@ -83,6 +87,7 @@ export default function Services() {
     },
     {
       title: 'Technology',
+      image: '/services/technology.webp',
       summary: 'Data analytics, visualization, and website development.',
       items: [
         'Data and Business Analytics',
@@ -200,8 +205,18 @@ export default function Services() {
                     }`}
                   >
                     {/* Front Face */}
-                    <div className="absolute inset-0 [backface-visibility:hidden] flex flex-col justify-between bg-surface-soft border border-border-subtle rounded-xl p-8 hover:border-brand/30 hover:bg-white/[0.05] transition-colors duration-300">
-                      <div>
+                    <div className="group absolute inset-0 [backface-visibility:hidden] flex flex-col justify-between overflow-hidden bg-surface-soft border border-border-subtle rounded-xl p-8 hover:border-brand/30 transition-colors duration-300">
+                      {/* Faded background image, with a navy wash so the text stays readable */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={service.image}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        className="pointer-events-none absolute inset-0 -z-0 h-full w-full object-cover opacity-60 saturate-[.6] transition-opacity duration-300 group-hover:opacity-80"
+                      />
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-surface/95 via-surface/85 to-surface/70" />
+                      <div className="relative">
                         <span className="text-brand-light/60 text-sm font-semibold tracking-widest tabular-nums">
                           {String(index + 1).padStart(2, "0")}
                         </span>
@@ -210,7 +225,7 @@ export default function Services() {
                         </h3>
                         <p className="text-text-secondary text-sm">{service.summary}</p>
                       </div>
-                      <span className="flex items-center gap-1.5 text-xs text-brand-light">
+                      <span className="relative flex items-center gap-1.5 text-xs text-brand-light">
                         <RefreshCw size={13} /> Click to flip
                       </span>
                     </div>

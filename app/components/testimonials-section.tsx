@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -18,6 +18,8 @@ const testimonials: {
   name: string;
   title: string;
   logo?: string;
+  image: string;
+  url: string;
 }[] = [
   {
     id: 1,
@@ -25,6 +27,8 @@ const testimonials: {
       "I'm very happy with the work Lumnus has done and the initiative from the project team. I get instant responses and work done within the same day. Very high-quality work and great results.",
     name: "Kishan Pansuria",
     title: "Co-Founder of Describe",
+    image: "/testimonials/describe.webp",
+    url: "https://describeos.com/",
     // logo: describeLogo,
   },
   {
@@ -33,6 +37,8 @@ const testimonials: {
       "Working with Lumnus Consulting was a real pleasure! Their consultants are eager to learn and explore, and were always responsive to my requests and suggestions. We walked away with a better understanding of our customers, which is likely to have a real impact on how we deliver our precision biomonitoring services. We would be thrilled to work with Lumnus Consulting again.",
     name: "Representative",
     title: "Wild Genomics",
+    image: "/testimonials/wild-genomics.webp",
+    url: "https://www.linkedin.com/company/wild-genomics/",
   },
 ];
 
@@ -76,7 +82,17 @@ export function TestimonialsSection() {
                 {testimonials.map((testimonial) => (
                   <CarouselItem key={testimonial.id}>
                     <div className="px-4">
-                      <div className="bg-surface p-12 rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                      <div className="group/card relative isolate overflow-hidden bg-surface p-12 rounded-3xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        {/* Faded background image, with a navy wash so the quote stays readable */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={testimonial.image}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="pointer-events-none absolute inset-0 -z-20 h-full w-full scale-105 object-cover opacity-60 blur-[3px] saturate-[.6] transition-opacity duration-300 group-hover/card:opacity-80"
+                        />
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-surface/95 via-surface/90 to-surface/60" />
                         <div className="mb-8">
                           <svg
                             className="w-12 h-12 text-white/20 mb-4"
@@ -95,9 +111,16 @@ export function TestimonialsSection() {
                           <p className="text-foreground mb-1">
                             {testimonial.name}
                           </p>
-                          <p className="text-text-secondary text-sm">
+                          <a
+                            href={testimonial.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-text-secondary text-sm hover:text-foreground transition-colors after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand-light/60 focus-visible:after:rounded-3xl"
+                          >
                             {testimonial.title}
-                          </p>
+                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          </a>
 
                           {testimonial.logo && (
                             <img
