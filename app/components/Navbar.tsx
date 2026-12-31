@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
@@ -10,17 +10,10 @@ export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [prevPathname, setPrevPathname] = useState(pathname);
-
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname);
-    setMenuOpen(false);
-  }
+  const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!window.location.hash) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    menu.current?.close();
   }, [pathname]);
 
   useEffect(() => {
@@ -31,27 +24,33 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeMenu = () => menu.current?.close();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", closeMenu);
     return () => {
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", closeMenu);
+      document.body.style.overflow = overflow;
     };
   }, [menuOpen]);
 
   const isActive = (path: string) => pathname === path;
 
   const navItems = [
-    ["/about", "About"],
     ["/services", "Services"],
     ["/projects", "Projects"],
+    ["/about", "About"],
     ["/insights", "Insights"],
-    ["/recruitment", "Recruitment"],
+    ["/recruitment", "Join the team"],
     ["/sponsor", "Sponsor"],
     ["/contact", "Contact"],
   ];
 
   return (
     <>
-      <nav className="fixed top-0 inset-x-0 z-50 flex justify-center px-4 pt-4 md:pt-6">
+      <nav aria-label="Main" className="fixed top-0 inset-x-0 z-50 flex justify-center px-4 pt-4 md:pt-6">
         <div
           className={`w-max max-w-[calc(100%-1rem)] flex items-center gap-1 lg:gap-2 rounded-full border border-white/10 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
             scrolled
@@ -80,8 +79,9 @@ export default function Navbar() {
               <Link
                 key={href}
                 href={href}
+                aria-current={isActive(href) ? "page" : undefined}
                 className={`relative px-3.5 py-1.5 rounded-full transition-colors duration-300 ${
-                  isActive(href)
+                  href === "/contact" ? "bg-brand text-brand-foreground hover:bg-white" : isActive(href)
                     ? "bg-white/10 text-foreground"
                     : "text-text-secondary hover:text-foreground"
                 }`}
@@ -93,54 +93,50 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            onClick={() => setMenuOpen((v) => !v)}
-            className="lg:hidden relative w-8 h-8 flex items-center justify-center text-foreground shrink-0"
-            aria-label="Toggle menu"
+            aria-controls="mobile-navigation"
             aria-expanded={menuOpen}
+            aria-label="Open menu"
+            className="lg:hidden grid size-11 place-items-center"
+            onClick={() => {
+              menu.current?.showModal();
+              setMenuOpen(true);
+            }}
           >
-            <Menu
-              className={`absolute transition-all duration-300 ${
-                menuOpen ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"
-              }`}
-              size={22}
-            />
-            <X
-              className={`absolute transition-all duration-300 ${
-                menuOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"
-              }`}
-              size={22}
-            />
+            <Menu size={22} />
           </button>
         </div>
       </nav>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-        aria-hidden={!menuOpen}
+      <dialog
+        ref={menu}
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        onClose={() => setMenuOpen(false)}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-background text-foreground"
       >
-        <div
-          className="absolute inset-0 bg-background/95 backdrop-blur-2xl"
-          onClick={() => setMenuOpen(false)}
-        />
-        <div className="relative h-full flex flex-col items-center justify-center gap-3 px-6">
-          {navItems.map(([href, label], i) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              className={`font-heading text-3xl transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                isActive(href) ? "text-foreground" : "text-text-secondary hover:text-foreground"
-              } ${menuOpen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
-              style={{ transitionDelay: menuOpen ? `${i * 60}ms` : "0ms" }}
-            >
-              {label}
-            </Link>
-          ))}
+        <div className="mx-auto max-w-lg px-7 py-6">
+          <button
+            aria-label="Close menu"
+            onClick={() => menu.current?.close()}
+            className="ml-auto grid size-11 place-items-center rounded-full border border-white/30"
+          >
+            <X size={22} />
+          </button>
+          <nav aria-label="Mobile" className="mt-6 flex flex-col">
+            {[["/", "Home"], ...navItems].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive(href) ? "page" : undefined}
+                onClick={() => menu.current?.close()}
+                className="flex items-center justify-between border-b border-white/15 py-4 font-heading text-2xl aria-[current=page]:text-text-secondary"
+              >
+                {label}
+                <span aria-hidden="true">{isActive(href) ? "●" : "↗"}</span>
+              </Link>
+            ))}
+          </nav>
         </div>
-      </div>
+      </dialog>
     </>
   );
 }
