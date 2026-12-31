@@ -1,61 +1,35 @@
-"use client";
-
-import { HeroFadeText } from "./hero-fade-text";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
 
 export function HeroSection() {
-  const scrollToWhatWeDo = () => {
-    const whatWeDoSection = document.getElementById("services");
-    if (whatWeDoSection) {
-      whatWeDoSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <section
-      id="home"
-      className="relative min-h-[100svh] overflow-hidden flex items-center justify-center"
-    >
-      <video
-        className="absolute inset-0 w-full h-full object-cover"
-        src="/videos/walking-laughing.mp4"
-        poster="/gallery/full-cohort-group.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
+    <section id="home" className="relative isolate flex min-h-[78svh] items-end">
+      <Image
+        src="/gallery/full-cohort-group.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-center"
       />
-      <div className="absolute inset-0 bg-background/40" />
-
-      <div className="relative z-10 flex min-h-[100svh] items-center justify-center px-5 pb-24 pt-28 sm:px-8 sm:pb-28">
-        <HeroFadeText className="mx-auto w-full max-w-6xl text-center text-white sm:-translate-y-4 lg:-translate-y-6">
-          <div className="mx-auto mb-5 h-0.5 w-40 bg-white/60 sm:mb-6 sm:w-56 md:w-64" />
-
-          <h1 className="mb-4 text-[clamp(2.35rem,6vw,5rem)] leading-[1.05] tracking-[0.08em] sm:mb-6">
-            LUMNUS CONSULTING
-          </h1>
-
-          <p className="text-[clamp(0.85rem,2vw,1.5rem)] font-medium tracking-wide">
-            STUDENT-RUN, PROFESSIONALLY DRIVEN
-          </p>
-
-          <Link
-            href="/about"
-            className="mt-8 inline-flex whitespace-nowrap rounded-full bg-brand px-8 py-3 text-sm font-medium text-brand-foreground transition-all hover:scale-[1.03] active:scale-[0.98] hover:bg-brand-light hover:shadow-lg sm:mt-10 md:px-10 md:py-4 md:text-lg"
-          >
-            Learn More
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/75 to-background/15" />
+      <div className="mx-auto w-full max-w-7xl px-6 pt-36 pb-12 sm:px-12 sm:pb-20">
+        <h1 className="text-[clamp(2.6rem,7vw,6.8rem)] leading-none tracking-[-0.055em]">
+          Lumnus Consulting
+        </h1>
+        <p className="mt-6 max-w-xl text-xl leading-relaxed text-slate-100 sm:text-2xl">
+          We’re a student consulting team at UC San Diego. We research markets,
+          evaluate business strategies and build tools for clients.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3 font-medium">
+          <Link href="/contact" className="rounded-full bg-brand px-6 py-3 text-brand-foreground hover:bg-white">
+            Discuss a project
           </Link>
-        </HeroFadeText>
+          <Link href="/recruitment" className="rounded-full border border-white/60 px-6 py-3 hover:bg-white/10">
+            Join the team
+          </Link>
+        </div>
       </div>
-
-      <button
-        onClick={scrollToWhatWeDo}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer hover:opacity-80 transition-opacity"
-        aria-label="Scroll to What We Do section"
-      >
-        <ChevronDown className="w-8 h-8 text-white" />
-      </button>
     </section>
   );
 }
