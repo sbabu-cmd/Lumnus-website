@@ -79,7 +79,7 @@ export default function About() {
       </section>
 
       {/* 4. Our Members */}
-      <section className={`${tone.members} px-4 pt-12 pb-14 sm:px-6 md:pt-14 md:pb-16`}>
+      <section id="members" style={{ scrollMarginTop: "6rem" }} className={`${tone.members} px-4 pt-12 pb-14 sm:px-6 md:pt-14 md:pb-16`}>
         <div className="mx-auto max-w-6xl">
           <SectionHeading>
             Our members
