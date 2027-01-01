@@ -1,39 +1,14 @@
-"use client";
-
 import Link from "next/link";
 
 export function WhatWeDoSection() {
   return (
-    <section id="services" className="relative py-16 px-8 bg-surface z-10">
-      <div className="max-w-4xl mx-auto text-center">
-      <h2 className="text-foreground text-4xl md:text-5xl mb-8">
-            What We Do
-          </h2>
-        <p className="text-text-secondary leading-relaxed text-lg mb-8">
-          Our team of consultants come from a variety of backgrounds and majors
-          and have been hand-picked to ensure continuous quality and high
-          performance. Through disciplined project management practices,
-          innovative business approaches, and insights from our network of
-          advisors and industry professionals, Lumnus Consulting ensures that
-          each of our clients receive solutions tailored to their needs.
+    <section id="services" className="mx-auto grid max-w-7xl gap-6 px-6 py-14 sm:px-12 md:grid-cols-2">
+      <h2 className="text-4xl">Working with Lumnus</h2>
+      <div className="text-lg">
+        <p className="mb-5 leading-relaxed text-slate-300">
+          Bring us a question about your market, customers or operations. We’ll agree on a scope and price with you before work begins and share progress each week.
         </p>
-        <Link href="/services">
-        <button
-        className="
-            bg-brand hover:bg-brand-light text-brand-foreground
-            text-sm md:text-lg
-            px-10 py-4
-            rounded-full
-            font-medium
-            transition-all
-            hover:scale-[1.03]
-            active:scale-[0.98]
-            hover:shadow-lg
-        "
-        >
-        Our Services
-        </button>
-        </Link>
+        <Link className="underline underline-offset-8" href="/services">Explore services →</Link>
       </div>
     </section>
   );

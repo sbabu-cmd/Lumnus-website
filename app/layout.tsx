@@ -34,8 +34,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${heading.variable} ${body.variable} antialiased`}>
+        <a className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-background focus:p-4" href="#content">Skip to content</a>
         <Navbar />
-        <main>{children}</main>
+        <main id="content" tabIndex={-1}>{children}</main>
         <Footer />
         <Toaster richColors />
       </body>

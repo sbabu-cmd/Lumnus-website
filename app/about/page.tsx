@@ -1,3 +1,4 @@
+import { PageHero } from "../components/PageHero";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -57,16 +58,9 @@ export default function About() {
   return (
     <div className="w-full bg-[#f7f8fa] antialiased">
       {/* 1. Hero */}
-      <section className="relative isolate flex min-h-[60svh] items-end overflow-hidden md:min-h-[66svh]">
-        <Image src={HERO.src} alt={HERO.alt} fill priority sizes="100vw" className="-z-20 object-cover object-[50%_35%]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/70 to-navy/45" />
-        <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-28 text-white sm:px-6 md:pb-14">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-white/80">About Lumnus</p>
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">
-            Students doing real consulting work.
-          </h1>
-        </div>
-      </section>
+      <PageHero title="About Lumnus" image={HERO.src} position="center 35%">
+        We’re a student-run consulting firm at UC San Diego, supported by the Rady School of Management.
+      </PageHero>
 
       {/* 2. Stat strip */}
       <section className="tone-navy border-t border-t-line">
@@ -84,20 +78,8 @@ export default function About() {
         </dl>
       </section>
 
-      {/* 3. Mission + Junior Enterprise */}
-      <section className={`${tone.story} px-4 pt-12 pb-0 sm:px-6 md:pt-16`}>
-        <div className="reveal mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Real clients. Real experience.</h2>
-          <p className="mt-4 text-base leading-relaxed text-t-muted md:text-lg">
-            Lumnus is a student-run consulting firm at UC San Diego, supported by the Rady School of Management.
-            We give students real-world business experience while delivering high-quality work for our clients, and
-            we&apos;re part of the global Junior Enterprise network of 30,000 student consultants.
-          </p>
-        </div>
-      </section>
-
       {/* 4. Our Members */}
-      <section className={`${tone.members} px-4 pt-12 pb-14 sm:px-6 md:pt-14 md:pb-16`}>
+      <section id="members" style={{ scrollMarginTop: "6rem" }} className={`${tone.members} px-4 pt-12 pb-14 sm:px-6 md:pt-14 md:pb-16`}>
         <div className="mx-auto max-w-6xl">
           <SectionHeading>
             Our members

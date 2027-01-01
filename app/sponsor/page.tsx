@@ -1,7 +1,8 @@
 "use client";
 
+import { PageHero } from "../components/PageHero";
 import { useState } from "react";
-import { Users, TrendingUp, Briefcase, ArrowRight } from "lucide-react";
+import { Users, TrendingUp, Briefcase } from "lucide-react";
 import { toast } from "sonner";
 import { PhotoShowcaseSection } from "../components/photo-showcase-section";
 
@@ -17,10 +18,7 @@ export default function SponsorPage() {
 
   const suggestedAmounts = [25, 50, 100];
 
-  const scrollToForm = () => {
-    const el = document.getElementById("sponsor-form");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,28 +71,7 @@ export default function SponsorPage() {
   return (
     <>
       {/* Hero Section */}
-      <section
-        className="relative flex h-[50svh] min-h-96 items-center justify-center"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/IMG_2356.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="text-center text-white px-6 max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl tracking-wider mb-6">
-            SUPPORT LUMNUS
-          </h1>
-          <button
-            onClick={scrollToForm}
-            className="bg-brand hover:bg-brand-light text-brand-foreground text-sm md:text-base px-6 py-3 rounded-full font-medium transition-all hover:scale-[1.03] hover:shadow-lg inline-flex items-center gap-2"
-          >
-            Become a Sponsor
-            <ArrowRight size={18} />
-          </button>
-        </div>
-      </section>
+      <PageHero title="Support Lumnus" image="/IMG_2356.png" position="50% 50%"><a href="#sponsor-form" className="inline-block rounded-full bg-brand px-6 py-3 text-base text-background">Become a sponsor ↓</a></PageHero>
 
       {/* Sponsor Impact */}
       <section className="py-14 md:py-16 px-6 md:px-8 bg-surface">
@@ -127,7 +104,7 @@ export default function SponsorPage() {
       <PhotoShowcaseSection />
 
       {/* Sponsor Form */}
-      <section id="sponsor-form" className="py-12 md:py-16 px-4 md:px-8 bg-surface">
+      <section id="sponsor-form" className="scroll-mt-24 py-12 md:py-16 px-4 md:px-8 bg-surface">
         <form onSubmit={handleSubmit}>
           <div className="max-w-4xl mx-auto bg-surface border-t-4 border-brand p-6 md:p-12 rounded-lg shadow-sm">
             <div className="text-center mb-8 md:mb-12">

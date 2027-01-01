@@ -1,13 +1,14 @@
 "use client";
 
-import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { PageHero } from "../components/PageHero";
+
 import { useState } from "react";
 import { toast } from "sonner";
 import { Input } from "@/app/components/ui/input";
 import { Textarea } from "@/app/components/ui/textarea";
 import { Label } from "@/app/components/ui/label";
 
-const heroImage = "/IMG_7327.png";
+
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -74,78 +75,16 @@ export default function Contact() {
 
   return (
     <>
-      <section
-        className="relative flex h-[40svh] min-h-88 items-center justify-center object-contain"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(${heroImage})`,
-          backgroundSize: "100%",
-          backgroundPosition: "center 55%",
-          backgroundRepeat: "no-repeat",
-        }}
-      >
-        <h1 className="text-white text-4xl md:text-5xl font-medium tracking-tight uppercase">
-          WORK WITH US
-        </h1>
-      </section>
+      <PageHero title="Work with us" image="/IMG_7327.png" position="50% 55%">Tell us what you’re working on, the question you want to answer and any deadlines.</PageHero>
 
-      <section className="py-16 px-8 bg-surface">
-    <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-16 items-center">
-      
-      {/* LEFT: STAY UPDATED */}
-      <div className="flex flex-col items-center text-center">
-        <h2 className="text-3xl md:text-4xl tracking-wider text-foreground mb-10">
-          Stay Updated With Lumnus
-        </h2>
-
-        {/* ICONS ROW */}
-        <div className="flex justify-center gap-10 mb-10">
-          <a
-            href="https://www.facebook.com/lumnusconsulting"
-            target="_blank"
-            className="flex flex-col items-center gap-3 hover:opacity-70 transition-opacity"
-          >
-            <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center">
-              <Facebook className="text-brand-foreground" size={28} />
-            </div>
-            <span className="text-sm">Facebook</span>
-          </a>
-
-          <a
-            href="https://www.instagram.com/lumnusconsulting"
-            target="_blank"
-            className="flex flex-col items-center gap-3 hover:opacity-70 transition-opacity"
-          >
-            <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center">
-              <Instagram className="text-brand-foreground" size={28} />
-            </div>
-            <span className="text-sm">Instagram</span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/company/lumnus/posts/?feedView=all"
-            target="_blank"
-            className="flex flex-col items-center gap-3 hover:opacity-70 transition-opacity"
-          >
-            <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center">
-              <Linkedin className="text-brand-foreground" size={28} />
-            </div>
-            <span className="text-sm">LinkedIn</span>
-          </a>
-        </div>
-
-        {/* EMAIL */}
-        <a
-          href="mailto:contact@lumnusconsulting.net"
-          className="text-brand hover:text-brand-light text-xl font-medium text-center transition-colors"
-        >
-          contact@lumnusconsulting.net
-        </a>
+      <section className="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:px-12 md:grid-cols-[1fr_1.6fr] md:gap-16">
+      <div className="min-w-0">
+        <h2 className="mb-3 text-2xl">Prefer email?</h2>
+        <a href="mailto:contact@lumnusconsulting.net" className="break-words text-lg underline underline-offset-4">contact@lumnusconsulting.net</a>
       </div>
-
-      {/* RIGHT: FORM */}
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-[2rem] bg-white/[0.03] ring-1 ring-white/10 p-6 md:p-10 shadow-xl shadow-black/20"
+        className="min-w-0 space-y-6"
       >
         <div className="space-y-2">
           <Label htmlFor="contact-name" className="mb-2 block text-lg font-medium">Name</Label>
@@ -214,7 +153,6 @@ export default function Contact() {
             : "Send Message"}
         </button>
       </form>
-    </div>
   </section>
     </>
   );

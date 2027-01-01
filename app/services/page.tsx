@@ -1,26 +1,11 @@
-"use client"
-import { useState } from 'react';
-import Link from 'next/link';
-import { RefreshCw, RotateCcw } from 'lucide-react';
-import { TestimonialsSection } from '../components/testimonials-section';
+import Link from "next/link";
+import Image from "next/image";
+import { PageHero } from "../components/PageHero";
+import { TestimonialsSection } from "../components/testimonials-section";
 
 export default function Services() {
-  const [flippedServices, setFlippedServices] = useState<Set<number>>(new Set());
-
-  const toggleService = (index: number) => {
-    setFlippedServices(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(index)) {
-        newSet.delete(index);
-      } else {
-        newSet.add(index);
-      }
-      return newSet;
-    });
-  };
-
   const pastClients = [
-    'ASL FLurry',
+    'ASL Flurry',
     'Automind',
     'BRG Energies',
     'Describe',
@@ -99,206 +84,39 @@ export default function Services() {
     }
   ];
 
-  const process = [
-    {
-      text: 'Contact us and we will open up a dialogue with your company within a week to formulate a tentative plan.',
-    },
-    {
-      text: 'We will schedule a meeting to discuss our potential solution, as well as quotes.',
-    },
-    {
-      text: 'We begin work, keeping you updated with weekly progress reports until our project is complete.',
-    },
-  ];
-
   return (
     <>
-      {/* Hero Section */}
-      <section
-        className="relative h-[55svh] min-h-88 flex items-end"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.75)), url('/Services-hero.JPEG')",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundPosition: "center 67%",
-        }}
-      >
-        <div className="max-w-6xl mx-auto w-full px-8 pb-14">
-          <p className="text-brand-light text-sm tracking-[0.3em] mb-4">WHAT WE DO</p>
-          <h1 className="text-white text-4xl md:text-6xl tracking-tight max-w-2xl">
-            Our Services
-          </h1>
-        </div>
+      <PageHero title="Consulting services" image="/Services-hero.JPEG" position="center 67%" />
+      <section aria-label="Services" className="mx-auto max-w-7xl px-6 py-10 sm:px-12">
+        {services.map(service => (
+          <details key={service.title} className="group border-t border-white/20">
+            <summary className="flex cursor-pointer list-none items-center gap-5 py-6 sm:gap-9">
+              <Image src={service.image} alt="" width={144} height={100} className="hidden h-24 rounded-md object-cover sm:block" />
+              <span className="flex-1">
+                <span className="block text-2xl sm:text-3xl">{service.title}</span>
+                <span className="mt-2 block text-slate-300">{service.summary}</span>
+              </span>
+              <span aria-hidden="true" className="text-3xl group-open:rotate-45">+</span>
+            </summary>
+            <ul className="grid list-disc gap-2 pb-8 pl-5 marker:text-slate-400 sm:ml-[180px] md:grid-cols-2">
+              {service.items.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </details>
+        ))}
       </section>
-
-      {/* Project Timeline Section */}
-      <section className="py-16 px-8 bg-surface">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-foreground text-center text-3xl md:text-4xl mb-12 tracking-wider">
-            PROJECT TIMELINE
-          </h2>
-
-          <div className="relative">
-            <div className="hidden md:block absolute top-6 left-0 right-0 h-0.5 bg-brand" />
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-              <div className="relative flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-full bg-brand flex items-center justify-center text-brand-foreground z-10 mb-4">
-                  1
-                </div>
-                <h3 className="text-foreground mb-2">Discovery & Planning</h3>
-                <p className="text-text-secondary text-sm">
-                  Initial consultation and project scope definition
-                </p>
-              </div>
-
-              <div className="relative flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-full bg-brand flex items-center justify-center text-brand-foreground z-10 mb-4">
-                  2
-                </div>
-                <h3 className="text-foreground mb-2">Research & Analysis</h3>
-                <p className="text-text-secondary text-sm">
-                  Market research and data collection
-                </p>
-              </div>
-
-              <div className="relative flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-full bg-brand flex items-center justify-center text-brand-foreground z-10 mb-4">
-                  3
-                </div>
-                <h3 className="text-foreground mb-2">Strategy Development</h3>
-                <p className="text-text-secondary text-sm">
-                  Create actionable strategies and deliverables
-                </p>
-              </div>
-
-              <div className="relative flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-full bg-brand flex items-center justify-center text-brand-foreground z-10 mb-4">
-                  4
-                </div>
-                <h3 className="text-foreground mb-2">Implementation Support</h3>
-                <p className="text-text-secondary text-sm">
-                  Final delivery and implementation guidance
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Flip Card Grid */}
-      <section className="py-16 px-8 bg-surface">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((service, index) => {
-              const isFlipped = flippedServices.has(index);
-              return (
-                <div key={index} className="h-72 [perspective:1000px]">
-                  <button
-                    type="button"
-                    onClick={() => toggleService(index)}
-                    aria-pressed={isFlipped}
-                    aria-label={`${service.title}: ${isFlipped ? "showing details, click to flip back" : "click to see details"}`}
-                    className={`relative block w-full h-full text-left cursor-pointer transition-transform duration-700 [transform-style:preserve-3d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light/60 rounded-xl ${
-                      isFlipped ? "[transform:rotateY(180deg)]" : ""
-                    }`}
-                  >
-                    {/* Front Face */}
-                    <div className="group absolute inset-0 [backface-visibility:hidden] flex flex-col justify-between overflow-hidden bg-surface-soft border border-border-subtle rounded-xl p-8 hover:border-brand/30 transition-colors duration-300">
-                      {/* Faded background image, with a navy wash so the text stays readable */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={service.image}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        className="pointer-events-none absolute inset-0 -z-0 h-full w-full object-cover opacity-60 saturate-[.6] transition-opacity duration-300 group-hover:opacity-80"
-                      />
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-surface/95 via-surface/85 to-surface/70" />
-                      <div className="relative">
-                        <span className="text-brand-light/60 text-sm font-semibold tracking-widest tabular-nums">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <h3 className="text-foreground text-lg md:text-xl mt-3 mb-3 tracking-tight">
-                          {service.title}
-                        </h3>
-                        <p className="text-text-secondary text-sm">{service.summary}</p>
-                      </div>
-                      <span className="relative flex items-center gap-1.5 text-xs text-brand-light">
-                        <RefreshCw size={13} /> Click to flip
-                      </span>
-                    </div>
-
-                    {/* Back Face */}
-                    <div
-                      className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col justify-between rounded-xl p-8 border border-border-subtle"
-                      style={{ backgroundColor: "#0f1c32" }}
-                    >
-                      <div className="flex flex-col gap-2">
-                        {service.items.map((item, itemIndex) => (
-                          <p key={itemIndex} className="text-text-secondary text-sm">
-                            {item}
-                          </p>
-                        ))}
-                      </div>
-                      <span className="flex items-center gap-1.5 text-xs text-brand-light">
-                        <RotateCcw size={13} /> Flip back
-                      </span>
-                    </div>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Work With Us Section */}
-      <section
-        className="relative py-32 px-8"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/Services-image2.JPG')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-white text-4xl md:text-5xl tracking-wider mb-8">
-            WORK WITH US
-          </h2>
-        </div>
-      </section>
-
-      {/* Process Steps Section */}
-      <section className="pt-14 pb-12 px-8 bg-surface">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-center text-text-secondary leading-relaxed mb-16 max-w-3xl mx-auto text-lg">
-            Lumnus Consulting has worked with clients across a variety of industries. With the support of our diverse consultants and international network, we are dedicated to finding you the perfect team and delivering meaningful results.
+      <section className="bg-surface">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:px-12">
+          <h2 className="text-3xl">How a project starts</h2>
+          <p className="my-6 max-w-2xl text-lg leading-relaxed text-slate-200">
+            Tell us what decision you need to make. We’ll discuss the scope, propose a plan and review pricing with you.
+            Once work starts, we’ll send a progress report each week.
           </p>
-
-          <div className="flex flex-col items-center">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 w-full">
-              {process.map((step, index) => (
-                <div key={index} className="flex flex-col items-center text-center">
-                  <span className="text-brand-light/70 text-3xl font-semibold tabular-nums mb-4">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p className="text-text-secondary leading-relaxed max-w-xs">{step.text}</p>
-                </div>
-              ))}
-            </div>
-
-            <Link
-              href="/contact"
-              className="bg-brand hover:bg-brand-light text-brand-foreground text-sm md:text-lg px-10 py-4 rounded-full font-medium transition-all hover:scale-[1.03] hover:shadow-lg inline-block"
-            >
-              Contact Us
-            </Link>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/contact" className="rounded-full bg-brand px-6 py-3 text-background">Discuss a project</Link>
+            <Link href="/projects" className="underline underline-offset-4">See client projects →</Link>
           </div>
         </div>
       </section>
-
       <TestimonialsSection />
 
       {/* Past Clients Section */}
